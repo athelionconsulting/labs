@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Athelion — AI Services</title>
+  <meta name="description" content="Athelion — AI Services. Site in progress." />
+  <!-- Remove this when the site is ready to be indexed -->
+  <meta name="robots" content="noindex,nofollow" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Athelion — AI Services" />
+  <meta property="og:description" content="Site in progress. Intelligent strategy, reliable delivery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect width='100%25' height='100%25' fill='%230a0b10'/%3E%3Ccircle cx='315' cy='315' r='180' fill='%231f8aff'/%3E%3Ctext x='540' y='358' font-family='Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, sans-serif' font-size='96' fill='%23ffffff' font-weight='700'%3EATHELION%3C/text%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="Athelion" />
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%235BA4FF%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%236EE7B7%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2728%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M32 12 L18 52 h6.5 l3.2-9h8.6l3.2 9H46L32 12zm0 12 3.7 10h-7.4L32 24z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg: #0a0b10;
+      --card: #0f1117;
+      --text: #e6eaf2;
+      --muted: #a9b0bf;
+      --brand1: #5BA4FF; /* azure-blue */
+      --brand2: #6EE7B7; /* mint-green */
+      --accent: #FFC773;  /* warm gold */
+      --ring: #245eff33;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f7f9fc;
+        --card: #ffffff;
+        --text: #0f1321;
+        --muted: #4b5565;
+        --ring: #8bb6ff55;
+        --shadow: 0 12px 32px rgba(20,40,80,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, #245eff22 0%, transparent 60%),
+        radial-gradient(900px 500px at -10% 90%, #00d1a344 0%, transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:4rem 1.25rem;
+    }
+    .card{
+      width:min(900px, 92vw);
+      background:linear-gradient(180deg, #ffffff08, #00000008), var(--card);
+      border:1px solid #ffffff14;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    header{
+      display:flex; align-items:center; gap:1rem;
+      padding:1.25rem 1.25rem 0 1.25rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.85rem;
+      padding:1rem 1rem 0 1rem;
+    }
+    .logo{
+      width:56px;height:56px; flex:0 0 56px;
+      filter: drop-shadow(0 6px 12px rgba(36,94,255,.25));
+    }
+    .title{
+      margin:0;
+      font-size:clamp(1.6rem, 1.1rem + 2vw, 2.25rem);
+      letter-spacing:.02em;
+    }
+    .subtitle{
+      margin:.1rem 0 0 0;
+      font-size:clamp(.95rem, .9rem + .3vw,1.05rem);
+      color:var(--muted);
+    }
+    .hero{
+      padding:1.25rem 1.25rem 0 1.25rem;
+    }
+    .panel{
+      margin:1.25rem;
+      padding:1.25rem;
+      border:1px dashed #ffffff2b;
+      border-radius:calc(var(--radius) - 6px);
+      background:linear-gradient(180deg, #5BA4FF0a, #6EE7B70a);
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.35rem .6rem;
+      background:#ffffff12;
+      border:1px solid #ffffff22;
+      border-radius:999px;
+      font-size:.8rem; color:#fff;
+    }
+    .grid{
+      display:grid; gap:1rem;
+      grid-template-columns: repeat(12, 1fr);
+      padding:1.25rem;
+    }
+    .col{
+      grid-column: span 12;
+    }
+    @media (min-width: 720px){
+      .col-7{grid-column: span 7}
+      .col-5{grid-column: span 5}
+    }
+    .cta{
+      display:flex; flex-wrap:wrap; gap:.75rem;
+      margin-top:1rem;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:.8rem 1rem; border-radius:12px;
+      font-weight:600;
+      color:#0b1020; background:linear-gradient(135deg, var(--brand1), var(--brand2));
+      box-shadow:0 10px 20px rgba(36,94,255,.25), inset 0 0 0 1px #ffffff80;
+      transition: transform .06s ease, box-shadow .2s ease;
+    }
+    .btn:active{ transform: translateY(1px) }
+    .btn.outline{
+      background:transparent; color:var(--text);
+      border:1px solid #ffffff2a;
+      box-shadow:none;
+    }
+    .footer{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1rem 1.25rem 1.25rem 1.25rem; gap:1rem; flex-wrap:wrap;
+      color:var(--muted);
+      border-top:1px solid #ffffff14;
+      font-size:.95rem;
+    }
+    .links a{
+      color:var(--text); text-decoration:none; opacity:.85;
+      border-bottom:1px dashed #ffffff30; padding-bottom:1px;
+    }
+    .links a:hover{ opacity:1 }
+    /* Decorative ring */
+    .ring{
+      position:absolute; inset:auto -140px -140px auto; width:340px; height:340px;
+      border-radius:999px; background: radial-gradient(closest-side, #245eff33, transparent 70%);
+      pointer-events:none; filter: blur(10px);
+    }
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      .btn{ transition: none }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Athelion status">
+      <div class="brand" aria-label="Brand">
+        <!-- Inline Logo -->
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5BA4FF"/>
+              <stop offset="100%" stop-color="#6EE7B7"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFC773"/>
+              <stop offset="100%" stop-color="#FF9F5A"/>
+            </linearGradient>
+          </defs>
+          <!-- Sun halo -->
+          <circle cx="32" cy="32" r="28" fill="url(#g1)"/>
+          <!-- Rays -->
+          <g fill="url(#g2)" opacity=".9">
+            <rect x="31" y="2" width="2" height="10" rx="1"/>
+            <rect x="31" y="52" width="2" height="10" rx="1"/>
+            <rect x="52" y="31" width="10" height="2" rx="1"/>
+            <rect x="2" y="31" width="10" height="2" rx="1"/>
+            <rect x="48" y="9" width="2" height="8" rx="1" transform="rotate(45 49 13)"/>
+            <rect x="48" y="47" width="2" height="8" rx="1" transform="rotate(135 49 51)"/>
+            <rect x="8" y="47" width="2" height="8" rx="1" transform="rotate(45 9 51)"/>
+            <rect x="8" y="9" width="2" height="8" rx="1" transform="rotate(135 9 13)"/>
+          </g>
+          <!-- Monogram A -->
+          <path d="M32 12 L16 52 h7.2 l2.9-7.8h9.8L39.8 52H47L32 12z M32 24l4.4 11.9h-8.8L32 24z" fill="#ffffff"/>
+        </svg>
+
+        <div>
+          <h1 class="title">Athelion</h1>
+          <p class="subtitle">AI Services • Intelligent Strategy • Reliable Delivery</p>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="panel" aria-live="polite">
+          <span class="tag" aria-label="Status">
+            <!-- small dot -->
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="url(#g1)"/></svg>
+            Site in progress
+          </span>
+          <h2 style="margin:.75rem 0 0 0">We’re building something dependable.</h2>
+          <p style="margin:.5rem 0 0 0; color:var(--muted)">
+            Our new site will be live soon. In the meantime, reach out and we’ll respond quickly.
+          </p>
+
+          <div class="cta">
+            <a class="btn" href="mailto:hello@your-domain.com?subject=Athelion%20Inquiry">
+              Contact us
+            </a>
+            <a class="btn outline" href="#" aria-disabled="true" onclick="return false;">
+              Capabilities (soon)
+            </a>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="col col-7">
+            <h3 style="margin:.25rem 0 .25rem 0">Focus</h3>
+            <ul style="margin:.4rem 0 0 1rem; padding:0 0 1rem 0; color:var(--muted)">
+              <li>AI strategy &amp; enablement</li>
+              <li>Agentic automation &amp; integration</li>
+              <li>Data foundations &amp; trustworthy delivery</li>
+            </ul>
+          </div>
+          <div class="col col-5">
+            <h3 style="margin:.25rem 0 .25rem 0">Availability</h3>
+            <p style="margin:.4rem 0 0 0; color:var(--muted)">
+              Booking early engagements now. <br/>
+              <strong>Q4 slots limited.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="links">
+          <a href="mailto:hello@your-domain.com">hello@your-domain.com</a> <!-- TODO: replace email -->
+          &nbsp;•&nbsp;
+          <a href="#" aria-label="LinkedIn (coming soon)" onclick="return false;">LinkedIn</a> <!-- TODO: link -->
+          &nbsp;•&nbsp;
+          <a href="#" aria-label="X / Twitter (coming soon)" onclick="return false;">X</a> <!-- TODO: link -->
+        </div>
+        <div>© <span id="y"></span> Athelion. All rights reserved.</div>
+      </div>
+      <div class="ring" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    // Current year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
